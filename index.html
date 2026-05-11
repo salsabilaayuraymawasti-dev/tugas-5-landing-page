@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>ENERGY FEST · Musik Festival Elektrik</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0a0a0f;
+      font-family: 'Inter', 'Space Grotesk', sans-serif;
+      color: #f0f0fc;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* efek background energi */
+    .energy-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 30% 10%, #ff4d4d20, #0a0a0f);
+      z-index: -2;
+    }
+
+    .energy-bg::before {
+      content: "";
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: repeating-linear-gradient(45deg, #ffb34708 0px, #ffb34708 2px, transparent 2px, transparent 8px);
+      animation: moveStripes 18s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes moveStripes {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(40px, 40px); }
+    }
+
+    /* navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.3rem 5%;
+      background: rgba(10, 10, 15, 0.75);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #ff6a3d30;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffb347, #ff6a3d);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      font-size: 1rem;
+      background: none;
+      color: #ffaa66;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: #f0f0fc;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #ff8c42;
+      text-shadow: 0 0 5px #ff8c42;
+    }
+
+    /* tombol energi */
+    .btn-energy {
+      background: linear-gradient(95deg, #ff5e2e, #ff2e5e);
+      border: none;
+      padding: 10px 26px;
+      border-radius: 60px;
+      font-weight: bold;
+      color: white;
+      transition: 0.2s;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 0 12px #ff5e2e80;
+    }
+
+    .btn-energy:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 22px #ff5e2e;
+    }
+
+    /* hero section */
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .hero h1 {
+      font-size: 4.5rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #FFD166, #FF6A3D, #FF2E63);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -1px;
+    }
+
+    .glow-text {
+      font-size: 1.5rem;
+      margin: 1rem 0;
+      font-weight: 600;
+      text-shadow: 0 0 6px #ff6a3d;
+    }
+
+    .countdown {
+      background: #1f1a24cc;
+      backdrop-filter: blur(8px);
+      padding: 0.8rem 1.5rem;
+      border-radius: 80px;
+      margin: 1.5rem 0;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    /* section umum */
+    section {
+      padding: 5rem 5%;
+    }
+
+    .section-title {
+      font-size: 2.7rem;
+      font-weight: 800;
+      margin-bottom: 2rem;
+      border-left: 6px solid #ff6a3d;
+      padding-left: 1.3rem;
+    }
+
+    /* lineup grid */
+    .artists-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+
+    .artist-card {
+      background: #15121b;
+      border-radius: 2rem;
+      padding: 1.5rem;
+      width: 240px;
+      text-align: center;
+      transition: all 0.25s ease;
+      border: 1px solid #ff6a3d30;
+      cursor: pointer;
+    }
+
+    .artist-card:hover {
+      transform: translateY(-12px);
+      border-color: #ff8c42;
+      box-shadow: 0 20px 30px -10px #ff3c2a30;
+    }
+
+    .artist-icon {
+      font-size: 3.5rem;
+      background: #23202a;
+      width: 85px;
+      height: 85px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      color: #ff8c42;
+    }
+
+    .artist-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .genre {
+      color: #ffaa77;
+      font-size: 0.8rem;
+      margin: 6px 0;
+    }
+
+    /* tabel harga tiket */
+    .ticket-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+
+    .ticket-card {
+      background: linear-gradient(145deg, #1b1723, #0f0d14);
+      border-radius: 2rem;
+      padding: 2rem 1.8rem;
+      width: 260px;
+      text-align: center;
+      border: 1px solid #ff884d40;
+      transition: 0.2s;
+    }
+
+    .ticket-card h3 {
+      font-size: 1.8rem;
+      font-weight: 800;
+    }
+
+    .price {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #ffaa55;
+      margin: 1rem 0;
+    }
+
+    .price small {
+      font-size: 1rem;
+    }
+
+    .btn-buy {
+      background: #ff5e2e;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 40px;
+      font-weight: bold;
+      margin-top: 1rem;
+      cursor: pointer;
+      width: 100%;
+      transition: 0.2s;
+    }
+
+    .btn-buy:hover {
+      background: #ff2e5e;
+      box-shadow: 0 0 15px #ff2e5e;
+    }
+
+    /* jadwal panggung */
+    .schedule-list {
+      background: #0c0b12cc;
+      border-radius: 2rem;
+      padding: 1.5rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .schedule-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ffaa5520;
+      padding: 1rem 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .time {
+      font-weight: 800;
+      color: #ffb347;
+      width: 100px;
+    }
+
+    .artist-schedule {
+      font-weight: 600;
+      flex: 2;
+    }
+
+    .stage {
+      background: #ff6a3d30;
+      padding: 4px 12px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+    }
+
+    /* DAFTAR LAGU YANG BISA DIKLIK + PLAY */
+    .songs-section {
+      background: radial-gradient(ellipse at 20% 40%, #261d2e, #08060c);
+      border-radius: 3rem;
+      margin-top: 1rem;
+    }
+
+    .songs-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .song-item {
+      background: #1d1924;
+      border-radius: 60px;
+      padding: 0.8rem 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: 0.2s;
+      border-left: 4px solid #ff6a3d;
+    }
+
+    .song-item:hover {
+      background: #2e263b;
+      transform: scale(0.99);
+    }
+
+    .song-info {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .song-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .song-artist {
+      font-size: 0.8rem;
+      color: #ffbb88;
+    }
+
+    .play-btn {
+      background: #ff6a3d;
+      border-radius: 40px;
+      padding: 6px 16px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .now-playing {
+      margin-top: 2rem;
+      background: #0e0b13;
+      border-radius: 40px;
+      padding: 1rem;
+      text-align: center;
+      font-weight: bold;
+      border: 1px dashed #ffaa66;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 12px;
+      border-radius: 60px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: #03020a;
+      border-top: 1px solid #ff6a3d40;
+    }
+
+    @media (max-width: 700px) {
+      .hero h1 { font-size: 2.5rem; }
+      .section-title { font-size: 1.9rem; }
+      .navbar .nav-links { gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="energy-bg"></div>
+
+<nav class="navbar">
+  <div class="logo">⚡ ENERGY FEST <span>· Jakarta</span></div>
+  <div class="nav-links">
+    <a href="#">HOME</a>
+    <a href="#lineup">LINEUP</a>
+    <a href="#tickets">TIKET</a>
+    <a href="#songs">LAGU</a>
+    <a href="#schedule">JADWAL</a>
+  </div>
+  <button class="btn-energy" id="buyNowBtn">🎟️ BELI TIKET</button>
+</nav>
+
+<main>
+  <div class="hero">
+    <h1>⚡ ENERGY FEST 2026 ⚡</h1>
+    <div class="glow-text">Feel The Electric Vibe · 2 Days of Pure Energy</div>
+    <div class="countdown" id="countdownTimer">🔥 12 Hari : 08 Jam : 22 Menit 🔥</div>
+    <button class="btn-energy" id="heroBuyBtn" style="font-size: 1.2rem; padding: 12px 36px;">🎫 AMBIL TIKET SEKARANG</button>
+  </div>
+
+  <!-- LINEUP ARTIS -->
+  <section id="lineup">
+    <h2 class="section-title">🎤 LINEUP ENERGI</h2>
+    <div class="artists-grid" id="artistsGrid">
+      <!-- akan diisi JS tapi bisa juga static, tapi dinamik biar klik juga interaktif -->
+    </div>
+    <p style="margin-top: 1rem; text-align: center; font-size: 0.8rem;">✨ klik kartu artis untuk melihat lagu favoritnya ✨</p>
+  </section>
+
+  <!-- HARGA TIKET (klik & pilih) -->
+  <section id="tickets">
+    <h2 class="section-title">🎟️ PILIH TIKET ENERGY</h2>
+    <div class="ticket-container" id="ticketContainer"></div>
+    <div id="ticketMessage" style="text-align:center; margin-top: 1.5rem; font-weight: bold; color:#ffcc88;"></div>
+  </section>
+
+  <!-- DAFTAR LAGU (MACAM-MACAM LAGU) YANG BISA DI KLIK & PUTAR -->
+  <section id="songs" class="songs-section">
+    <h2 class="section-title" style="border-left-color:#ff2e5e;">🎧 MACAM-MACAM LAGU · KLIK & MAIN</h2>
+    <div class="songs-grid" id="songsList"></div>
+    <div class="now-playing" id="nowPlayingBox">
+      🟢 NOW PLAYING: Belum ada lagu dipilih. Klik tombol ▶ di samping lagu!
+      <audio id="audioPlayer" controls style="display: none;"></audio>
+    </div>
+  </section>
+
+  <!-- JADWAL PANGGUNG -->
+  <section id="schedule">
+    <h2 class="section-title">📅 JADWAL PANGGUNG MAIN STAGE</h2>
+    <div class="schedule-list" id="scheduleList"></div>
+  </section>
+</main>
+
+<footer>
+  <p>⚡ ENERGY FEST 2026 · JAKARTA <br> Get ready to rave! 🌈 🔥</p>
+</footer>
+
+<script>
+  // 1. Data Lineup (artist)
+  const artists = [
+    { name: "NEON PULSE", genre: "Electro / Bass", icon: "fa-bolt", favSong: "Neon Riot" },
+    { name: "RAVE MOTH", genre: "Techno / Trance", icon: "fa-moon", favSong: "Lost Frequencies" },
+    { name: "DJ WILDFIRE", genre: "Big Room", icon: "fa-fire", favSong: "Burn The Floor" },
+    { name: "LUNA DROP", genre: "Future Bass", icon: "fa-cloud-moon", favSong: "Starlight" }
+  ];
+
+  // 2. Harga tiket
+  const tickets = [
+    { type: "🔥 EARLY BIRD", price: 350000, benefits: "Akses 2 Hari" },
+    { type: "⚡ GA FEST", price: 550000, benefits: "Full Akses + Gelang LED" },
+    { type: "🌟 VIP ENERGY", price: 950000, benefits: "VIP Zone + Merch Pack" }
+  ];
+
+  // 3. Daftar lagu (macam-macam genre & artis)
+  const songsLibrary = [
+    { title: "Midnight Rave", artist: "NEON PULSE", duration: "3:24", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" },
+    { title: "Electric Heartbeat", artist: "RAVE MOTH", duration: "4:02", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" },
+    { title: "Firestarter ", artist: "DJ WILDFIRE", duration: "3:45", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" },
+    { title: "Stellar Echo", artist: "LUNA DROP", duration: "3:58", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3" },
+    { title: "Bassquake", artist: "ENERGY ALLSTARS", duration: "3:30", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3" },
+    { title: "Lost In The Drop", artist: "RAVE MOTH", duration: "4:21", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3" }
+  ];
+
+  // 4. Jadwal panggung
+  const schedules = [
+    { time: "14:00 - 15:00", artist: "DJ WILDFIRE", stage: "MainStage Fire" },
+    { time: "15:30 - 16:30", artist: "LUNA DROP", stage: "MainStage Fire" },
+    { time: "17:00 - 18:15", artist: "NEON PULSE", stage: "MainStage Fire" },
+    { time: "19:00 - 20:30", artist: "RAVE MOTH", stage: "MainStage Fire" },
+    { time: "21:00 - 22:30", artist: "SPECIAL GUEST", stage: "Massive Energy" }
+  ];
+
+  // Render LINEUP dengan klik yang kasih alert lagu favorit
+  function renderArtists() {
+    const grid = document.getElementById("artistsGrid");
+    if(!grid) return;
+    grid.innerHTML = "";
+    artists.forEach(art => {
+      const card = document.createElement("div");
+      card.className = "artist-card";
+      card.innerHTML = `
+        <div class="artist-icon"><i class="fas ${art.icon}"></i></div>
+        <div class="artist-name">${art.name}</div>
+        <div class="genre">${art.genre}</div>
+        <div style="font-size: 0.7rem; margin-top: 8px;">🎵 ${art.favSong}</div>
+      `;
+      card.addEventListener("click", () => {
+        // feedback klik: coba mainkan preview lagu favorit (opsional)
+        alert(`⚡ ${art.name} — lagu favorit: "${art.favSong}" ⚡\nGet ready to rave!`);
+      });
+      grid.appendChild(card);
+    });
+  }
+
+  // Render TIKET dengan harga dan interaksi klik beli
+  function renderTickets() {
+    const container = document.getElementById("ticketContainer");
+    if(!container) return;
+    container.innerHTML = "";
+    tickets.forEach(t => {
+      const card = document.createElement("div");
+      card.className = "ticket-card";
+      const priceFormat = new Intl.NumberFormat('id-ID').format(t.price);
+      card.innerHTML = `
+        <h3>${t.type}</h3>
+        <div class="price">Rp ${priceFormat}<small></small></div>
+        <p>${t.benefits}</p>
+        <button class="btn-buy" data-ticket="${t.type}" data-price="${t.price}">🎧 BELI TIKET</button>
+      `;
+      container.appendChild(card);
+    });
+    // event listener untuk setiap tombol beli tiket
+    document.querySelectorAll(".btn-buy").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const ticketType = btn.getAttribute("data-ticket");
+        const price = parseInt(btn.getAttribute("data-price"));
+        const messageDiv = document.getElementById("ticketMessage");
+        messageDiv.innerHTML = `🎉 BERHASIL! Kamu memilih ${ticketType} senilai Rp ${price.toLocaleString('id-ID')}. 🎉<br> E-ticket akan dikirim ke email. ENERGY MODE ON! 🔥`;
+        messageDiv.style.background = "#ff6a3d30";
+        messageDiv.style.padding = "12px";
+        messageDiv.style.borderRadius = "50px";
+        setTimeout(() => {
+          messageDiv.style.background = "transparent";
+        }, 3000);
+      });
+    });
+  }
+
+  // RENDER LAGU (bisa klik mainkan audio)
+  let currentAudio = null;
+  function renderSongs() {
+    const songsContainer = document.getElementById("songsList");
+    if(!songsContainer) return;
+    songsContainer.innerHTML = "";
+    songsLibrary.forEach((song, idx) => {
+      const songDiv = document.createElement("div");
+      songDiv.className = "song-item";
+      songDiv.innerHTML = `
+        <div class="song-info">
+          <i class="fas fa-music" style="color:#ffaa66;"></i>
+          <div>
+            <div class="song-title">${song.title}</div>
+            <div class="song-artist">${song.artist} · ${song.duration}</div>
+          </div>
+        </div>
+        <div class="play-btn" data-src="${song.src}" data-title="${song.title}" data-artist="${song.artist}">
+          <i class="fas fa-play"></i> PLAY
+        </div>
+      `;
+      songsContainer.appendChild(songDiv);
+    });
+
+    // event listener untuk play button
+    document.querySelectorAll(".play-btn").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const src = btn.getAttribute("data-src");
+        const title = btn.getAttribute("data-title");
+        const artist = btn.getAttribute("data-artist");
+        playSong(src, title, artist);
+      });
+    });
+  }
+
+  function playSong(src, title, artist) {
+    const audioPlayer = document.getElementById("audioPlayer");
+    const nowPlayingDiv = document.getElementById("nowPlayingBox");
+    if (!audioPlayer) return;
+    if (currentAudio) {
+      currentAudio.pause();
+    }
+    audioPlayer.src = src;
+    audioPlayer.controls = true;
+    audioPlayer.style.display = "block";
+    audioPlayer.play().catch(e => console.log("autoplay restricted?"));
+    nowPlayingDiv.innerHTML = `🎧 NOW PLAYING: ${title} — ${artist} 🎧<br> <span style="font-size:0.8rem;">🔊 Feel the energy beat!</span>`;
+    nowPlayingDiv.appendChild(audioPlayer);
+    currentAudio = audioPlayer;
+    audioPlayer.onended = () => {
+      nowPlayingDiv.innerHTML = `🟢 NOW PLAYING: Selesai, klik lagu lain untuk lanjut 🔥 <audio id="audioPlayer" controls style="display: none;"></audio>`;
+      nowPlayingDiv.querySelector("audio")?.remove();
+      audioPlayer.style.display = "none";
+    };
+  }
+
+  // RENDER jadwal panggung
+  function renderSchedule() {
+    const scheduleContainer = document.getElementById("scheduleList");
+    if(!scheduleContainer) return;
+    scheduleContainer.innerHTML = "";
+    schedules.forEach(s => {
+      const item = document.createElement("div");
+      item.className = "schedule-item";
+      item.innerHTML = `
+        <div class="time">⏱️ ${s.time}</div>
+        <div class="artist-schedule">🎤 ${s.artist}</div>
+        <div class="stage">🎚️ ${s.stage}</div>
+      `;
+      scheduleContainer.appendChild(item);
+    });
+  }
+
+  // COUNTDOWN menuju tanggal festival (misal 15 Juni 2026)
+  function updateCountdown() {
+    const festivalDate = new Date(2026, 5, 19, 16, 0, 0); // 19 Juni 2026 jam 16.00
+    const now = new Date();
+    const diff = festivalDate - now;
+    if(diff <= 0) {
+      document.getElementById("countdownTimer").innerHTML = "🎉 FESTIVAL SUDAH DIMULAI! GET IN 🎉";
+      return;
+    }
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (86400000)) / (3600000));
+    const minutes = Math.floor((diff % 3600000) / 60000);
+    document.getElementById("countdownTimer").innerHTML = `⚡ ${days} Hari : ${hours} Jam : ${minutes} Menit menuju ENERGY FEST ⚡`;
+  }
+  
+  // event tombol beli tiket general (navbar & hero)
+  function bindBuyButtons() {
+    const buyNowBtn = document.getElementById("buyNowBtn");
+    const heroBtn = document.getElementById("heroBuyBtn");
+    const scrollToTickets = () => {
+      const ticketSection = document.getElementById("tickets");
+      if(ticketSection) ticketSection.scrollIntoView({ behavior: "smooth" });
+      const msgDiv = document.getElementById("ticketMessage");
+      if(msgDiv) msgDiv.innerHTML = "🔥 Pilih tiket favoritmu! 🔥";
+      setTimeout(() => {
+        if(msgDiv && msgDiv.innerHTML.includes("Pilih tiket")) {
+          setTimeout(() => { if(msgDiv) msgDiv.innerHTML = ""; }, 2500);
+        }
+      }, 2800);
+    };
+    if(buyNowBtn) buyNowBtn.addEventListener("click", scrollToTickets);
+    if(heroBtn) heroBtn.addEventListener("click", scrollToTickets);
+  }
+
+  // efek kilau tambahan: klik kartu artis dan juga notifikasi lagu
+  function init() {
+    renderArtists();
+    renderTickets();
+    renderSongs();
+    renderSchedule();
+    bindBuyButtons();
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    // alert selamat datang 
+    setTimeout(() => {
+      console.log("ENERGIK MUSIC FEST READY");
+    }, 100);
+  }
+
+  init();
+</script>
+</body>
+</html>
